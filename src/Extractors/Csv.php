@@ -71,7 +71,7 @@ class Csv extends Extractor
 
         $this->validateFilteredColumns(count($columns));
 
-        while ($row = fgetcsv($handle, 0, $this->delimiter, $this->enclosure)) {
+        while ($row = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\')) {
             $this->currentRow++;
 
             yield new Row($this->makeRow($row, $columns));
@@ -129,7 +129,7 @@ class Csv extends Extractor
         }
 
         $columns = array_flip(
-            fgetcsv($handle, 0, $this->delimiter, $this->enclosure)
+            fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\')
         );
 
         foreach ($columns as $key => $index) {
