@@ -147,8 +147,7 @@ class PipelineTest extends AbstractTestCase
         );
     }
 
-    /** @test */
-    public function recursionWhenConsecutiveRowsDiscarded(): void
+    public function testRecursionWhenConsecutiveRowsDiscarded(): void
     {
         $allowedStackSize = 50;
 
@@ -157,7 +156,8 @@ class PipelineTest extends AbstractTestCase
 
         $numRows = $allowedStackSize * 2;
         $toNotDiscard = (int) floor($numRows / 10);
-        $generator = function () use ($transformer, $loader, $allowedStackSize, $numRows, $toNotDiscard): Generator {
+        $currentRow = null;
+        $generator = function () use (&$currentRow, $allowedStackSize, $numRows, $toNotDiscard): Generator {
             $i = 0;
             while ($i < $numRows) {
                 $actualStackSize = count(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, $allowedStackSize));
@@ -169,9 +169,7 @@ class PipelineTest extends AbstractTestCase
                 if ($i > $toNotDiscard) {
                     $row->expects(static::any())->method('discarded')->willReturn(true);
                 }
-                $transformer->expects(static::any())->method('transform')->with($row);
-                $loader->expects(static::any())->method('load')->with($row);
-
+                $currentRow = $row;
                 yield $row;
             }
         };
@@ -185,8 +183,13 @@ class PipelineTest extends AbstractTestCase
         $pipeline->pipe($transformer);
         $pipeline->pipe($loader);
 
-        $transformer->expects(static::exactly($toNotDiscard))->method('transform');
-        $loader->expects(static::exactly($toNotDiscard))->method('load');
+        $isCurrentRow = static function (Row $actual) use (&$currentRow): bool {
+            return $actual === $currentRow;
+        };
+        $transformer->expects(static::exactly($toNotDiscard))->method('transform')
+            ->with(static::callback($isCurrentRow));
+        $loader->expects(static::exactly($toNotDiscard))->method('load')
+            ->with(static::callback($isCurrentRow));
 
         $this->pipelineToArray($pipeline);
     }
