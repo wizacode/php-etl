@@ -66,21 +66,7 @@ class PipelineTest extends AbstractTestCase
 
         $this->transformer = $this->createMock('Wizaplace\Etl\Transformers\Transformer');
 
-        $this->transformer->expects(static::any())->method('transform')
-            ->with($this->row1);
-        $this->transformer->expects(static::any())->method('transform')
-            ->with($this->row2);
-        $this->transformer->expects(static::any())->method('transform')
-            ->with($this->row3);
-
         $this->loader = $this->createMock('Wizaplace\Etl\Loaders\Loader');
-
-        $this->loader->expects(static::any())->method('load')
-            ->with($this->row1);
-        $this->loader->expects(static::any())->method('load')
-            ->with($this->row2);
-        $this->loader->expects(static::any())->method('load')
-            ->with($this->row3);
 
         $this->pipeline = new Pipeline();
         $this->pipeline->extractor($this->extractor);
@@ -96,11 +82,13 @@ class PipelineTest extends AbstractTestCase
         $this->extractor->expects(static::once())->method('initialize');
         $this->extractor->expects(static::once())->method('finalize');
 
-        $this->transformer->expects(static::exactly(3))->method('transform');
+        $this->transformer->expects(static::exactly(3))->method('transform')
+            ->with(static::callback($this->expectRowsInOrder($this->row1, $this->row2, $this->row3)));
         $this->transformer->expects(static::once())->method('initialize');
         $this->transformer->expects(static::once())->method('finalize');
 
-        $this->loader->expects(static::exactly(3))->method('load');
+        $this->loader->expects(static::exactly(3))->method('load')
+            ->with(static::callback($this->expectRowsInOrder($this->row1, $this->row2, $this->row3)));
         $this->loader->expects(static::once())->method('initialize');
         $this->loader->expects(static::once())->method('finalize');
 
@@ -146,8 +134,10 @@ class PipelineTest extends AbstractTestCase
         $this->pipeline->pipe($this->transformer);
         $this->pipeline->pipe($this->loader);
 
-        $this->transformer->expects(static::exactly(2))->method('transform');
-        $this->loader->expects(static::exactly(2))->method('load');
+        $this->transformer->expects(static::exactly(2))->method('transform')
+            ->with(static::callback($this->expectRowsInOrder($this->row1, $this->row3)));
+        $this->loader->expects(static::exactly(2))->method('load')
+            ->with(static::callback($this->expectRowsInOrder($this->row1, $this->row3)));
 
         // The data has marked as discarded, but it is still present in the pipeline, therefore we still expect to have
         // row2 in the output when the pipeline is converted to an array.
@@ -199,6 +189,13 @@ class PipelineTest extends AbstractTestCase
         $loader->expects(static::exactly($toNotDiscard))->method('load');
 
         $this->pipelineToArray($pipeline);
+    }
+
+    private function expectRowsInOrder(Row ...$rows): callable
+    {
+        return static function (Row $actual) use (&$rows): bool {
+            return array_shift($rows) === $actual;
+        };
     }
 
     protected function pipelineToArray(Pipeline $pipeline): array
