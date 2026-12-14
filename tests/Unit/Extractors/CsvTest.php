@@ -19,8 +19,7 @@ use Wizaplace\Etl\Row;
 
 class CsvTest extends AbstractTestCase
 {
-    /** @test */
-    public function defaultOptions(): void
+    public function testDefaultOptions(): void
     {
         $expected = [
             new Row(['id' => 1, 'name' => 'John Doe', 'email' => 'johndoe@email.com']),
@@ -34,8 +33,7 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
-    /** @test */
-    public function customDelimiterAndEnclosure(): void
+    public function testCustomDelimiterAndEnclosure(): void
     {
         $expected = [
             new Row(['id' => 1, 'name' => 'John Doe', 'email' => 'johndoe@email.com']),
@@ -55,8 +53,7 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
-    /** @test */
-    public function filteringColumns(): void
+    public function testFilteringColumns(): void
     {
         $expected = [
             new Row(['id' => 1, 'email' => 'johndoe@email.com']),
@@ -75,8 +72,7 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
-    /** @test */
-    public function filteringColumnsWithMoreAskedColumnsThanReallyAvailable(): void
+    public function testFilteringColumnsWithMoreAskedColumnsThanReallyAvailable(): void
     {
         $extractor = new Csv();
         $extractor->input(__DIR__ . '/../data/simple.csv');
@@ -111,8 +107,7 @@ class CsvTest extends AbstractTestCase
         }
     }
 
-    /** @test */
-    public function filteringColumnsWithIncompleteLine(): void
+    public function testFilteringColumnsWithIncompleteLine(): void
     {
         $extractor = new Csv();
         $extractor->input(__DIR__ . '/../data/incomplete_line.csv');
@@ -158,8 +153,7 @@ class CsvTest extends AbstractTestCase
         }
     }
 
-    /** @test */
-    public function filteringColumnsWithUnavailableField(): void
+    public function testFilteringColumnsWithUnavailableField(): void
     {
         $extractor = new Csv();
         $extractor->input(__DIR__ . '/../data/incomplete_line.csv');
@@ -205,8 +199,7 @@ class CsvTest extends AbstractTestCase
         }
     }
 
-    /** @test */
-    public function mappingColumns(): void
+    public function testMappingColumns(): void
     {
         $expected = [
             new Row(['id' => 1, 'email_address' => 'johndoe@email.com']),
@@ -225,8 +218,7 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
-    /** @test */
-    public function customColumnsIndexesWhenThereIsNoHeader(): void
+    public function testCustomColumnsIndexesWhenThereIsNoHeader(): void
     {
         $expected = [
             new Row(['id' => 1, 'name' => 'John Doe', 'email' => 'johndoe@email.com']),
@@ -291,8 +283,7 @@ janedoe@email.com',
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
-    /** @test */
-    public function missingFile(): void
+    public function testMissingFile(): void
     {
         $extractor = new Csv();
         $extractor->input(__DIR__ . '/../data/csv3trgrtg.csv');

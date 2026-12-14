@@ -16,8 +16,7 @@ use Wizaplace\Etl\Database\Manager;
 
 class ManagerTest extends AbstractTestCase
 {
-    /** @test */
-    public function defaultConnection(): void
+    public function testDefaultConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
 
@@ -27,8 +26,7 @@ class ManagerTest extends AbstractTestCase
         static::assertEquals(['default' => ['options']], $manager->getConfig());
     }
 
-    /** @test */
-    public function connectionWithCustomName(): void
+    public function testConnectionWithCustomName(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
 
@@ -38,8 +36,7 @@ class ManagerTest extends AbstractTestCase
         static::assertEquals(['custom' => ['options']], $manager->getConfig());
     }
 
-    /** @test */
-    public function getQueryBuilderInstanceForGivenConnection(): void
+    public function testGetQueryBuilderInstanceForGivenConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
         $factory->expects(static::once())->method('make')->with([])->willReturn($this->createMock('PDO'));
@@ -50,8 +47,7 @@ class ManagerTest extends AbstractTestCase
         static::assertInstanceOf('Wizaplace\Etl\Database\Query', $manager->query('default'));
     }
 
-    /** @test */
-    public function getStatementBuilderInstanceForGivenConnection(): void
+    public function testGetStatementBuilderInstanceForGivenConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
         $factory->expects(static::once())->method('make')->with([])->willReturn($this->createMock('PDO'));
@@ -62,8 +58,7 @@ class ManagerTest extends AbstractTestCase
         static::assertInstanceOf('Wizaplace\Etl\Database\Statement', $manager->statement('default'));
     }
 
-    /** @test */
-    public function getTransactionManagerInstanceForGivenConnection(): void
+    public function testGetTransactionManagerInstanceForGivenConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
         $factory->expects(static::once())->method('make')->with([])->willReturn($this->createMock('PDO'));
@@ -74,8 +69,7 @@ class ManagerTest extends AbstractTestCase
         static::assertInstanceOf('Wizaplace\Etl\Database\Transaction', $manager->transaction('default'));
     }
 
-    /** @test */
-    public function getPdoConnection(): void
+    public function testGetPdoConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');
         $factory->expects(static::once())->method('make')->with([])->willReturn($this->createMock('PDO'));
@@ -86,8 +80,7 @@ class ManagerTest extends AbstractTestCase
         static::assertInstanceOf('PDO', $manager->pdo('default'));
     }
 
-    /** @test */
-    public function invalidConnectionThrowsException(): void
+    public function testInvalidConnectionThrowsException(): void
     {
         $manager = new Manager($this->createMock('Wizaplace\Etl\Database\ConnectionFactory'));
 
@@ -97,7 +90,6 @@ class ManagerTest extends AbstractTestCase
         $manager->pdo('invalid');
     }
 
-    /** @test */
     public function testRemoveConnection(): void
     {
         $factory = $this->createMock('Wizaplace\Etl\Database\ConnectionFactory');

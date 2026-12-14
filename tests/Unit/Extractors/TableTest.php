@@ -21,7 +21,6 @@ use Wizaplace\Etl\Row;
 
 class TableTest extends AbstractTestCase
 {
-    /** @test */
     public function testDefaultOptions(): void
     {
         $statement = $this->createMock('PDOStatement');
