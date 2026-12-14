@@ -265,6 +265,17 @@ janedoe@email.com',
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
+    public function testBackslashEscapesInHeaderAndValue(): void
+    {
+        $extractor = new Csv();
+        $extractor->input(__DIR__ . '/../data/escaped_quotes.csv');
+
+        static::assertEquals(
+            [new Row(['a\"b' => 'c\"d', 'name' => 'example'])],
+            iterator_to_array($extractor->extract())
+        );
+    }
+
     public function testMultiLineHeadCsv(): void
     {
         $expected = [
