@@ -128,9 +128,16 @@ class Csv extends Extractor
             return $this->columns;
         }
 
-        $columns = array_flip(
-            fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\')
-        );
+        $header = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\');
+        if (false === $header) {
+            if (false === feof($handle)) {
+                throw new IoException("Impossible to read the header of the file '{$this->input}'");
+            }
+
+            return [];
+        }
+
+        $columns = array_flip($header);
 
         foreach ($columns as $key => $index) {
             $columns[$key] = $index + 1;
