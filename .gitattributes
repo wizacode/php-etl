@@ -5,3 +5,6 @@
 .php_cs.dist       export-ignore
 .travis.yml        export-ignore
 phpunit.xml        export-ignore
+
+# The embedded newline is part of the column key asserted by testMultiLineHeadCsv.
+/tests/Unit/data/multiline_head.csv text eol=lf
