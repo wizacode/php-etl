@@ -33,6 +33,14 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
+    public function testEmptyInputYieldsNoRows(): void
+    {
+        $extractor = new Csv();
+        $extractor->input('php://memory');
+
+        static::assertSame([], iterator_to_array($extractor->extract()));
+    }
+
     public function testCustomDelimiterAndEnclosure(): void
     {
         $expected = [
