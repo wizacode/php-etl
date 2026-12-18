@@ -128,6 +128,11 @@ class Csv extends Extractor
             return $this->columns;
         }
 
+        // A BOM before the opening quote prevents fgetcsv from recognizing the enclosure.
+        if (stream_get_meta_data($handle)['seekable'] && fread($handle, 3) !== "\xEF\xBB\xBF") {
+            rewind($handle);
+        }
+
         $header = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\');
         if (false === $header) {
             if (false === feof($handle)) {
