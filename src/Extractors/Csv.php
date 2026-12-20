@@ -124,13 +124,13 @@ class Csv extends Extractor
      */
     protected function makeColumns($handle): array
     {
-        if (is_array($this->columns) && is_numeric(current($this->columns))) {
-            return $this->columns;
-        }
-
         // A BOM before the opening quote prevents fgetcsv from recognizing the enclosure.
         if (stream_get_meta_data($handle)['seekable'] && fread($handle, 3) !== "\xEF\xBB\xBF") {
             rewind($handle);
+        }
+
+        if (is_array($this->columns) && is_numeric(current($this->columns))) {
+            return $this->columns;
         }
 
         $header = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\');
