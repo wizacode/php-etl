@@ -1,8 +1,8 @@
 # Wizaplace PHP ETL (WP-ETL)
 
 [![License](https://poser.pugx.org/wizaplace/php-etl/license)](https://packagist.org/packages/wizaplace/php-etl)
-[![CircleCI](https://circleci.com/gh/wizacode/php-etl/tree/master.svg?style=svg)](https://circleci.com/gh/wizaplace/php-etl/tree/master)
-[![Version](https://img.shields.io/github/v/release/wizaplace/php-etl)](https://circleci.com/gh/wizaplace/php-etl/tree/master)
+[![CI](https://github.com/wizacode/php-etl/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/wizacode/php-etl/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/wizaplace/php-etl)](https://github.com/wizacode/php-etl/releases)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/wizaplace/php-etl/graphs/commit-activity)
 [![Ask Me Anything !](https://img.shields.io/badge/Ask%20me-anything-1abc9c.svg)](https://GitHub.com/wizaplace/php-etl)
 ![PHP Version](https://img.shields.io/packagist/php-v/wizaplace/php-etl)
