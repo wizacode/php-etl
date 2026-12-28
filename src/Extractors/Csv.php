@@ -154,7 +154,9 @@ class Csv extends Extractor
         $result = [];
 
         foreach ($this->columns as $key => $value) {
-            $result[$value] = $columns[$key];
+            if (isset($columns[$key])) {
+                $result[$value] = $columns[$key];
+            }
         }
 
         return $result;

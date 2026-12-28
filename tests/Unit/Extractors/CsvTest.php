@@ -207,6 +207,24 @@ class CsvTest extends AbstractTestCase
         }
     }
 
+    public function testMissingMappedHeaderUsesColumnValidation(): void
+    {
+        $extractor = new Csv();
+        $extractor->input(__DIR__ . '/../data/simple.csv');
+        $options = [Csv::COLUMNS => ['id' => 'identifier', 'missing' => 'alias']];
+        $extractor->options($options);
+
+        static::assertEquals(
+            [new Row(['identifier' => 1]), new Row(['identifier' => 2])],
+            iterator_to_array($extractor->extract())
+        );
+
+        $extractor->options($options + [Csv::THROW_ERROR => true]);
+        $this->expectException(InvalidInputException::class);
+        $this->expectExceptionMessage('Asked columns quantity (2) is higher than the one really available (1)');
+        iterator_to_array($extractor->extract());
+    }
+
     public function testMappingColumns(): void
     {
         $expected = [
