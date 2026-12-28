@@ -85,6 +85,20 @@ _services.yaml_
         shared: false
 ```
 
+## Security: CSV injection :warning:
+
+> **Warning:** by default, the `CsvLoader` writes values as they are. If your data comes from users or any source you do not control, a value such as `=HYPERLINK(...)` may be run as a formula when the file is opened in a spreadsheet application (Excel, LibreOffice...).
+
+If your CSV files are meant to be opened in such an application, enable the `escapeFormulas` option:
+
+```php
+use Wizaplace\Etl\Loaders\CsvLoader;
+
+$etl->load(new CsvLoader(), '/path/to/export.csv', [CsvLoader::ESCAPE_FORMULAS => true]);
+```
+
+It is disabled by default because it modifies the data, which is not suitable for files read by other programs. See [the documentation](docs/Loaders/CsvLoader.md#escape-formulas) for the details and limits.
+
 ## How to contribute?
 
 Below are some (not exhaustive) welcomed features for a 3.x version.
@@ -93,6 +107,7 @@ Below are some (not exhaustive) welcomed features for a 3.x version.
 * Putting PHPCS back on the project.
 * Updating PHPUnit
 * Improve code in order to remove some PHPStan exclusions.
+* Use an empty CSV escape character by default, in both the loader and the extractor (the current one, `\`, can produce malformed CSV).
 
 ## Documentation :notebook:
 

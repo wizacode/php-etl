@@ -7,6 +7,8 @@ CSV files generation.
 $etl->load($csvLoader, 'outputFileName', $options);
 ```
 
+> **Warning:** by default, values are written as they are. If the file contains data you do not control and is meant to be opened in a spreadsheet application, enable the [escape formulas](#escape-formulas) option to protect against CSV injection.
+
 ## Options
 
 ### Delimiter
