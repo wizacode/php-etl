@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5
+
+**Misc**
+* Drop support of PHP 8.1, which is end-of-life.
+* Allow softcreatr/jsonpath ^2.3, which is required for PHP 8.5 and above. It rejects some non-standard JSONPath expressions accepted by 0.9
+(see its [changelog](https://github.com/SoftCreatR/JSONPath/blob/main/CHANGELOG.md)). On PHP 8.2 to 8.4, require _softcreatr/jsonpath:^0.9.1_ in your project to keep the previous behavior.
+* Migrated the CI from CircleCI to GitHub Actions, and launch PHPUnit with PHP 8.5 and PHP 8.6.
+
 ## 2.4
 
 **Feature**
