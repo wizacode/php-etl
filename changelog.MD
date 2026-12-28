@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.5
+
+**Bugfixes**
+* CSV extractor: pass the escape character explicitly, to avoid the deprecation triggered since PHP 8.4. The behavior is unchanged (#128). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+* CSV extractor: an empty input now yields no rows (#130). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+* CSV extractor: skip the UTF-8 BOM at the beginning of the file, and the blank lines before the header (#132). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+* CSV extractor: when a column mapped to an alias is missing from the file, ignore it, or throw an _InvalidInputException_ if the _throwError_ option is enabled (#133). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+* Fix a PHP 8.5 deprecation in the MemoryLoader when a row has no value for the index column.
+
+**Misc**
+* Drop support of PHP 8.1, which is end-of-life.
+* Allow softcreatr/jsonpath ^2.3, which is required for PHP 8.5 and above. It rejects some non-standard JSONPath expressions accepted by 0.9
+(see its [changelog](https://github.com/SoftCreatR/JSONPath/blob/main/CHANGELOG.md)). On PHP 8.2 to 8.4, require _softcreatr/jsonpath:^0.9.1_ in your project to keep the previous behavior.
+* Migrated the CI from CircleCI to GitHub Actions, and launch PHPUnit with PHP 8.5 and PHP 8.6.
+* Tests: restore 17 tests that PHPUnit no longer discovered, and fix conflicting expectations in the pipeline tests (#129). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+* Tests: keep the line endings of the multi-line CSV header fixture stable on Windows (#131). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
+
 ## 2.4
 
 **Feature**
