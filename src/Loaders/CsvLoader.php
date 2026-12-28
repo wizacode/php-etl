@@ -22,6 +22,12 @@ class CsvLoader extends Loader
     public const ENCLOSURE = 'enclosure';
     public const ESCAPE_CHAR = 'escapeChar';
     public const LINE_PER_FILE = 'linePerFile';
+    public const ESCAPE_FORMULAS = 'escapeFormulas';
+
+    /**
+     * First characters that make a spreadsheet application interpret a value as a formula.
+     */
+    private const FORMULA_TRIGGERS = ['=', '+', '-', '@', "\t", "\r", "\n"];
 
     /**
      * Count how many lines have been loaded
@@ -50,6 +56,7 @@ class CsvLoader extends Loader
         self::ENCLOSURE,
         self::ESCAPE_CHAR,
         self::LINE_PER_FILE,
+        self::ESCAPE_FORMULAS,
     ];
 
     /**
@@ -71,6 +78,11 @@ class CsvLoader extends Loader
      * Max lines per file
      */
     protected int $linePerFile = -1;
+
+    /**
+     * Protect the file against CSV injection when it is opened in a spreadsheet application.
+     */
+    protected bool $escapeFormulas = false;
 
     public function initialize(): void
     {
@@ -151,12 +163,40 @@ class CsvLoader extends Loader
      */
     protected function putCsv(array $data): void
     {
+        $escapeChar = $this->escapeChar;
+
+        if ($this->escapeFormulas) {
+            $data = \array_map($this->escapeFormula(...), $data);
+            // Spreadsheets ignore the escape character: with one, a value could close its enclosure and start a new cell.
+            $escapeChar = '';
+        }
+
         \fputcsv(
             $this->fileHandler,
             $data,
             $this->delimiter,
             $this->enclosure,
-            $this->escapeChar
+            $escapeChar
         );
+    }
+
+    /**
+     * Prefix with a single quote the values that a spreadsheet application would interpret as a formula.
+     */
+    private function escapeFormula(mixed $value): mixed
+    {
+        if ($value instanceof \Stringable) {
+            $value = (string) $value;
+        }
+
+        if (
+            false === \is_string($value)
+            || \is_numeric($value)
+            || false === \in_array($value[0] ?? '', self::FORMULA_TRIGGERS, true)
+        ) {
+            return $value;
+        }
+
+        return "'" . $value;
     }
 }
