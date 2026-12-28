@@ -33,6 +33,43 @@ class CsvTest extends AbstractTestCase
         static::assertEquals($expected, iterator_to_array($extractor->extract()));
     }
 
+    public function testUtf8BomBeforeQuotedHeader(): void
+    {
+        $csv = "\xEF\xBB\xBF\"last, first\",id\nDoe,1\n";
+        $extractor = new Csv();
+        $extractor->input('data://text/plain;base64,' . base64_encode($csv));
+
+        static::assertEquals(
+            [new Row(['last, first' => 'Doe', 'id' => '1'])],
+            iterator_to_array($extractor->extract())
+        );
+    }
+
+    public function testUtf8BomBeforeQuotedFirstValueWithoutHeader(): void
+    {
+        $csv = "\xEF\xBB\xBF\"Doe, Jane\",1\nSmith,2\n";
+        $extractor = new Csv();
+        $extractor->input('data://text/plain;base64,' . base64_encode($csv));
+        $extractor->options([Csv::COLUMNS => ['name' => 1, 'id' => 2]]);
+
+        static::assertEquals(
+            [new Row(['name' => 'Doe, Jane', 'id' => '1']), new Row(['name' => 'Smith', 'id' => '2'])],
+            iterator_to_array($extractor->extract())
+        );
+    }
+
+    public function testBlankLinesBeforeCsvHeader(): void
+    {
+        $csv = "\xEF\xBB\xBF\r\n\r\n\"last, first\",id\r\nDoe,1\r\n";
+        $extractor = new Csv();
+        $extractor->input('data://text/plain;base64,' . base64_encode($csv));
+
+        static::assertEquals(
+            [new Row(['last, first' => 'Doe', 'id' => '1'])],
+            iterator_to_array($extractor->extract())
+        );
+    }
+
     public function testEmptyInputYieldsNoRows(): void
     {
         $extractor = new Csv();

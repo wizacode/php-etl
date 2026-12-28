@@ -66,8 +66,8 @@ class Csv extends Extractor
             throw new IoException("Impossible to open the file '{$this->input}'");
         }
 
-        $columns = $this->makeColumns($handle);
         $this->currentRow = 1;
+        $columns = $this->makeColumns($handle);
 
         $this->validateFilteredColumns(count($columns));
 
@@ -124,11 +124,22 @@ class Csv extends Extractor
      */
     protected function makeColumns($handle): array
     {
+        // A BOM before the opening quote prevents fgetcsv from recognizing the enclosure.
+        if (stream_get_meta_data($handle)['seekable'] && fread($handle, 3) !== "\xEF\xBB\xBF") {
+            rewind($handle);
+        }
+
         if (is_array($this->columns) && is_numeric(current($this->columns))) {
             return $this->columns;
         }
 
         $header = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\');
+        // A blank record is [null], unlike a quoted empty header field.
+        while ([null] === $header) {
+            $this->currentRow++;
+            $header = fgetcsv($handle, 0, $this->delimiter, $this->enclosure, '\\');
+        }
+
         if (false === $header) {
             if (false === feof($handle)) {
                 throw new IoException("Impossible to read the header of the file '{$this->input}'");
