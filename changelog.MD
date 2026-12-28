@@ -2,6 +2,9 @@
 
 ## 2.5
 
+**Feature**
+* CSV loader: add the _escapeFormulas_ option to protect against CSV injection. Disabled by default (#36).
+
 **Bugfixes**
 * CSV extractor: pass the escape character explicitly, to avoid the deprecation triggered since PHP 8.4. The behavior is unchanged (#128). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
 * CSV extractor: an empty input now yields no rows (#130). Contribution by [trailwww-cell](https://github.com/trailwww-cell).
