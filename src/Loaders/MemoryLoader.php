@@ -31,7 +31,7 @@ class MemoryLoader extends Loader
 
     public function load(Row $row): void
     {
-        $this->collection[$row->get($this->index)] = $row;
+        $this->collection[$row->get($this->index) ?? ''] = $row;
     }
 
     public function get(string $index): ?Row

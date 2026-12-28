@@ -2,6 +2,9 @@
 
 ## 2.5
 
+**Bugfixes**
+* Fix a PHP 8.5 deprecation in the MemoryLoader when a row has no value for the index column.
+
 **Misc**
 * Drop support of PHP 8.1, which is end-of-life.
 * Allow softcreatr/jsonpath ^2.3, which is required for PHP 8.5 and above. It rejects some non-standard JSONPath expressions accepted by 0.9
